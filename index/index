@@ -1,0 +1,350 @@
+<?php
+
+echo "===== NÍVEL 1 =====\n";
+
+// Exercício 1
+class Pessoa {
+    public $nome;
+
+    public function apresentar() {
+        echo "Olá, meu nome é {$this->nome}\n";
+    }
+}
+
+$p = new Pessoa();
+$p->nome = "Carlos";
+$p->apresentar();
+
+echo "\n";
+
+// Exercício 2
+class Produto1 {
+    public $nome;
+    public $preco;
+}
+
+$produto = new Produto1();
+$produto->nome = "Notebook";
+$produto->preco = 3500;
+
+echo "Produto: {$produto->nome} - R$ {$produto->preco}\n";
+
+echo "\n";
+
+// Exercício 3
+class Conta {
+    public $saldo;
+
+    public function verSaldo() {
+        echo "Saldo: R$ {$this->saldo}\n";
+    }
+}
+
+$conta = new Conta();
+$conta->saldo = 1000;
+$conta->verSaldo();
+
+
+// =========================
+echo "\n===== NÍVEL 2 =====\n";
+
+// Exercício 4
+class Carro {
+    public $marca;
+    public $velocidade = 0;
+
+    public function acelerar() {
+        $this->velocidade += 10;
+    }
+}
+
+$carro = new Carro();
+echo "Velocidade: {$carro->velocidade}\n";
+$carro->acelerar();
+echo "Velocidade após acelerar: {$carro->velocidade}\n";
+
+echo "\n";
+
+// Exercício 5
+class Calculadora {
+    public function somar($a, $b) {
+        return $a + $b;
+    }
+}
+
+$calc = new Calculadora();
+echo "Resultado: " . $calc->somar(5, 3) . "\n";
+
+echo "\n";
+
+// Exercício 6
+class Lampada {
+    public $status = "desligada";
+
+    public function ligar() {
+        $this->status = "ligada";
+    }
+
+    public function desligar() {
+        $this->status = "desligada";
+    }
+}
+
+$l = new Lampada();
+echo $l->status . "\n";
+$l->ligar();
+echo $l->status . "\n";
+
+
+// =========================
+echo "\n===== NÍVEL 3 =====\n";
+
+// Exercício 7 + 8
+class Aluno {
+    private $nome;
+    private $nota;
+
+    public function setNome($nome) {
+        $this->nome = $nome;
+    }
+
+    public function setNota($nota) {
+        $this->nota = $nota;
+    }
+
+    public function getNome() {
+        return $this->nome;
+    }
+
+    public function getNota() {
+        return $this->nota;
+    }
+
+    public function verificarAprovacao() {
+        return $this->nota >= 7 ? "Aprovado" : "Reprovado";
+    }
+}
+
+$a = new Aluno();
+$a->setNome("Maria");
+$a->setNota(8);
+
+echo $a->getNome() . " - " . $a->verificarAprovacao() . "\n";
+
+echo "\n";
+
+// Exercício 9
+class Produto2 {
+    private $preco;
+
+    public function setPreco($preco) {
+        if ($preco < 0) {
+            echo "Erro: preço não pode ser negativo\n";
+        } else {
+            $this->preco = $preco;
+        }
+    }
+
+    public function getPreco() {
+        return $this->preco;
+    }
+}
+
+$p2 = new Produto2();
+$p2->setPreco(-10);
+$p2->setPreco(500);
+echo "Preço: {$p2->getPreco()}\n";
+
+
+// =========================
+echo "\n===== NÍVEL 4 =====\n";
+
+// Exercício 10
+class Pessoa2 {
+    public $nome;
+    public $idade;
+
+    public function __construct($nome, $idade) {
+        $this->nome = $nome;
+        $this->idade = $idade;
+    }
+}
+
+$p = new Pessoa2("Ana", 25);
+echo "{$p->nome} tem {$p->idade} anos\n";
+
+echo "\n";
+
+// Exercício 11
+class Produto3 {
+    public $nome;
+    public $preco;
+
+    public function aplicarDesconto($percentual) {
+        $this->preco -= ($this->preco * $percentual / 100);
+    }
+}
+
+$p = new Produto3();
+$p->nome = "Celular";
+$p->preco = 2000;
+
+$p->aplicarDesconto(10);
+echo "Novo preço: {$p->preco}\n";
+
+echo "\n";
+
+// Exercício 12
+class ContaBancaria {
+    public $titular;
+    public $saldo = 0;
+
+    public function depositar($valor) {
+        $this->saldo += $valor;
+    }
+
+    public function sacar($valor) {
+        if ($valor > $this->saldo) {
+            echo "Saldo insuficiente\n";
+        } else {
+            $this->saldo -= $valor;
+        }
+    }
+}
+
+$cb = new ContaBancaria();
+$cb->depositar(500);
+$cb->sacar(200);
+echo "Saldo final: {$cb->saldo}\n";
+
+
+// =========================
+echo "\n===== NÍVEL 5 =====\n";
+
+// Exercício 13
+class Aluno2 {
+    public $nome;
+    public $nota1;
+    public $nota2;
+
+    public function media() {
+        return ($this->nota1 + $this->nota2) / 2;
+    }
+
+    public function situacao() {
+        return $this->media() >= 7 ? "Aprovado" : "Reprovado";
+    }
+}
+
+$a = new Aluno2();
+$a->nome = "João";
+$a->nota1 = 6;
+$a->nota2 = 8;
+
+echo $a->nome . " - " . $a->situacao() . "\n";
+
+echo "\n";
+
+// Exercício 14
+class Produto4 {
+    public $nome;
+    public $preco;
+
+    public function __construct($nome, $preco) {
+        $this->nome = $nome;
+        $this->preco = $preco;
+    }
+}
+
+class Carrinho {
+    private $produtos = [];
+
+    public function adicionar($produto) {
+        $this->produtos[] = $produto;
+    }
+
+    public function total() {
+        $total = 0;
+        foreach ($this->produtos as $p) {
+            $total += $p->preco;
+        }
+        return $total;
+    }
+}
+
+$carrinho = new Carrinho();
+$carrinho->adicionar(new Produto4("Mouse", 100));
+$carrinho->adicionar(new Produto4("Teclado", 200));
+
+echo "Total carrinho: {$carrinho->total()}\n";
+
+echo "\n";
+
+// Exercício 15
+class Usuario {
+    private $email;
+    private $senha;
+
+    public function __construct($email, $senha) {
+        $this->email = $email;
+        $this->senha = $senha;
+    }
+
+    public function login($email, $senha) {
+        return ($this->email === $email && $this->senha === $senha)
+            ? "Login OK"
+            : "Erro no login";
+    }
+}
+
+$user = new Usuario("teste@email.com", "1234");
+echo $user->login("teste@email.com", "1234") . "\n";
+
+
+// =========================
+echo "\n===== DESAFIO FINAL =====\n";
+
+class ProdutoFinal {
+    public $nome;
+    public $preco;
+
+    public function __construct($nome, $preco) {
+        $this->nome = $nome;
+        $this->preco = $preco;
+    }
+}
+
+class Cliente {
+    public $nome;
+
+    public function __construct($nome) {
+        $this->nome = $nome;
+    }
+}
+
+class Pedido {
+    private $produtos = [];
+
+    public function adicionarProduto($produto) {
+        $this->produtos[] = $produto;
+    }
+
+    public function total() {
+        $total = 0;
+        foreach ($this->produtos as $p) {
+            $total += $p->preco;
+        }
+        return $total;
+    }
+}
+
+$cliente = new Cliente("João");
+
+$pedido = new Pedido();
+$pedido->adicionarProduto(new ProdutoFinal("Mouse", 100));
+$pedido->adicionarProduto(new ProdutoFinal("Teclado", 200));
+
+echo "Cliente: {$cliente->nome}\n";
+echo "Total do pedido: {$pedido->total()}\n";
+
+?>

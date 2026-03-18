@@ -1,0 +1,60 @@
+/* Reset básico */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: Arial, sans-serif;
+    background: linear-gradient(135deg, #1e1e2f, #2c2c54);
+    color: #fff;
+    padding: 40px;
+}
+
+/* Container principal */
+pre {
+    background: #111;
+    padding: 25px;
+    border-radius: 10px;
+    box-shadow: 0 0 20px rgba(0,0,0,0.5);
+    font-size: 15px;
+    line-height: 1.6;
+    overflow-x: auto;
+}
+
+/* Títulos simulados */
+pre::before {
+    content: "Saída do Sistema";
+    display: block;
+    font-weight: bold;
+    font-size: 18px;
+    margin-bottom: 15px;
+    color: #00ffcc;
+}
+
+/* Destaque de níveis */
+pre {
+    color: #eaeaea;
+}
+
+/* Scroll bonito */
+pre::-webkit-scrollbar {
+    height: 8px;
+}
+
+pre::-webkit-scrollbar-thumb {
+    background: #00ffcc;
+    border-radius: 10px;
+}
+
+/* Responsivo */
+@media (max-width: 600px) {
+    body {
+        padding: 15px;
+    }
+
+    pre {
+        font-size: 13px;
+    }
+}
